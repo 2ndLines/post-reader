@@ -1,0 +1,5 @@
+// 证书固定公钥（01 §15.2）：SPKI SHA-256 的 base64，必须同时有主、备两个。受保护路径。
+// API 域名与证书在 P3-INFRA-01 / P11 之前确定；确定后在这里填值，并在 App/Info.plist 加入 NSPinnedDomains（P4-IOS-04 Q3）。
+// 轮换顺序：先发含新公钥的 App → 等大多数用户升级 → 服务端换证书。
+PIN_PRIMARY =
+PIN_BACKUP =

@@ -428,7 +428,7 @@ swift-openapi-generator 生成的 `Client` 使用 `URLSessionTransport`，按顺
 | 2 | `AuthMiddleware` | 加 `Authorization: Bearer`；遇 `AUTH_EXPIRED` 单飞（single-flight）刷新后重放一次 |
 | 3 | `SigningMiddleware` | 写请求按 `00-overview` / `02-backend` 的规则计算 `X-Ts`、`X-Nonce`、`X-Sig` |
 | 4 | `AttestMiddleware` | `POST /jobs` 与会话签发附带 App Attest assertion |
-| 5 | `IdempotencyMiddleware` | `POST /jobs` 附带 `Idempotency-Key`（来自队列项，重试复用同一键） |
+| 5 | `IdempotencyMiddleware` | `POST /jobs` 附带 `Idempotency-Key`（来自队列项，重试复用同一键）。实现说明（P4-IOS-04）：该头是契约中 `createJob` 的必填参数，由调用方传入，不另设中间件；签名与证明按请求是否带契约声明的 `X-Sig`、`X-Attest-Assertion` 头决定 |
 | 6 | `RetryMiddleware` | 仅对幂等请求与网络错误做指数退避，最多 2 次 |
 | 7 | `ProblemMiddleware` | 把 `problem+json` 解码为 `APIError(code:)` |
 
